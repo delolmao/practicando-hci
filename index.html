@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTurno | Clínica SaludIntegral</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navegación superior (Web) -->
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <strong>MediTurno</strong>
+        <span>Clínica SaludIntegral</span>
+      </div>
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#agendar" class="active">Agendar Cita</a>
+        <a href="#mis-citas">Mis Citas</a>
+        <a href="#requisitos">Requisitos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <!-- Hero / Resumen rápido -->
+    <section class="hero">
+      <div>
+        <h1>Gestiona tus citas médicas sin filas ni llamadas largas</h1>
+        <p>Agenda, reprograma o cancela consultas para ti o para un adulto mayor a tu cargo en pocos pasos.</p>
+      </div>
+      <a href="#agendar" class="btn btn-primary">Agendar nueva cita</a>
+    </section>
+
+    <!-- Sección principal: Reserva + Resumen/Requisitos -->
+    <section class="grid-main" id="agendar">
+      <!-- Columna izquierda: Formulario guiado -->
+      <article class="card">
+        <!-- Heurística: Visibilidad del estado del sistema -->
+        <div class="steps" aria-label="Progreso de reserva">
+          <span class="step active">1. Especialidad y turno</span>
+          <span class="step">2. Datos del paciente</span>
+          <span class="step">3. Confirmación</span>
+        </div>
+
+        <h2>Reservar consulta médica</h2>
+
+        <form class="form-grid">
+          <!-- Heurística: Prevención de errores (diferencia paciente vs cuidador) -->
+          <div class="field">
+            <label for="tipo-usuario">¿Para quién es la cita?</label>
+            <select id="tipo-usuario" name="tipo-usuario">
+              <option value="paciente">Para mí (Paciente)</option>
+              <option value="cuidador">Para un adulto mayor a mi cargo (Cuidador)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="especialidad">Especialidad médica</label>
+            <select id="especialidad" name="especialidad">
+              <option value="medicina-general">Medicina General</option>
+              <option value="cardiologia">Cardiología</option>
+              <option value="geriatria">Geriatría</option>
+              <option value="laboratorio">Laboratorio Clínico</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fecha">Fecha preferida</label>
+              <input type="date" id="fecha" name="fecha" required />
+            </div>
+            <div class="field">
+              <label for="turno">Horario disponible</label>
+              <select id="turno" name="turno">
+                <option value="08:30">08:30 a. m. (Disponible)</option>
+                <option value="10:00">10:00 a. m. (Disponible)</option>
+                <option value="15:30">03:30 p. m. (Disponible)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nombre-paciente">Nombre completo del paciente</label>
+            <input type="text" id="nombre-paciente" placeholder="Ej. Carlos Drejo" required />
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono o correo de confirmación</label>
+            <input type="text" id="telefono" placeholder="Ej. 987 654 321 / correo@ejemplo.com" required />
+          </div>
+
+          <!-- Heurística: Control y libertad del usuario -->
+          <div class="actions">
+            <button type="button" class="btn btn-secondary">Atrás (conservar datos)</button>
+            <button type="submit" class="btn btn-primary">Confirmar cita</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Columna derecha: Reconocimiento antes que recuerdo + Prevención de errores -->
+      <aside class="sidebar">
+        <article class="card info-box" id="requisitos">
+          <span class="badge badge-warning">Requisitos previos</span>
+          <h3>Antes de acudir a tu consulta</h3>
+          <ul class="checklist">
+            <li>Documento de identidad (DNI) del paciente.</li>
+            <li>Llegar 15 minutos antes de la hora reservada.</li>
+            <li>Si es laboratorio o cardiología, traer órdenes o exámenes previos.</li>
+            <li>Si asiste un cuidador, indicar parentesco o contacto en recepción.</li>
+          </ul>
+        </article>
+
+        <!-- Vista de estado / Mis Citas -->
+        <article class="card" id="mis-citas">
+          <div class="status-header">
+            <h3>Última cita registrada</h3>
+            <span class="badge badge-success">Confirmada</span>
+          </div>
+          <p><strong>Paciente:</strong> Carlos Drejo</p>
+          <p><strong>Especialidad:</strong> Medicina General</p>
+          <p><strong>Fecha y hora:</strong> 15/12/2026 - 08:30 a. m.</p>
+          <div class="actions-compact">
+            <button type="button" class="btn btn-outline">Reprogramar</button>
+            <button type="button" class="btn btn-danger-outline">Cancelar</button>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Navegación inferior exclusiva para móvil -->
+  <nav class="nav-mobile" aria-label="Navegación móvil">
+    <a href="#inicio">Inicio</a>
+    <a href="#agendar" class="active">Agendar</a>
+    <a href="#mis-citas">Mis Citas</a>
+    <a href="#requisitos">Requisitos</a>
+  </nav>
+
+  <footer class="footer">
+    <div class="container">
+      <p>MediTurno — Clínica SaludIntegral | Atención ambulatoria centrada en el usuario</p>
+    </div>
+  </footer>
+</body>
+</html>
